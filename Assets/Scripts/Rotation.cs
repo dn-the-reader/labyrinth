@@ -19,8 +19,8 @@ public class Rotation : MonoBehaviour
     void Update()
     {
         //get mouse input
-        float mouseX = Input.GetAxis("Mouse X") * sensetivity;
-        float mouseY = Input.GetAxis("Mouse Y") * sensetivity;
+        float mouseX = Input.GetAxisRaw("Mouse X") * sensetivity;
+        float mouseY = Input.GetAxisRaw("Mouse Y") * sensetivity;
 
         // Calculate rotation
         yRotation += mouseX;

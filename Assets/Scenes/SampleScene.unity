@@ -244,7 +244,7 @@ GameObject:
   - component: {fileID: 330585544}
   - component: {fileID: 330585547}
   - component: {fileID: 330585548}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Main Camera
   m_TagString: MainCamera
   m_Icon: {fileID: 0}
@@ -672,7 +672,7 @@ GameObject:
   - component: {fileID: 611806663}
   - component: {fileID: 611806662}
   - component: {fileID: 611806666}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -819,7 +819,7 @@ GameObject:
   - component: {fileID: 665625787}
   - component: {fileID: 665625786}
   - component: {fileID: 665625792}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Capsule
   m_TagString: Player
   m_Icon: {fileID: 0}
@@ -1194,10 +1194,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   agent: {fileID: 0}
   player: {fileID: 0}
-  what_is_ground:
+  Ground:
     serializedVersion: 2
     m_Bits: 0
-  What_is_player:
+  Player:
     serializedVersion: 2
     m_Bits: 0
   gravity: -9.8

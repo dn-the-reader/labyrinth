@@ -4,13 +4,6 @@ using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.InputSystem.XR;
 
-/// <summary>
-/// /////////
-/// </summary>
-/// 
-
-
-
 public class enemy_ai : MonoBehaviour
 {
     public NavMeshAgent agent;
@@ -45,7 +38,7 @@ public class enemy_ai : MonoBehaviour
 
     private void Update()
     {
-        in_sight = Physics.CheckSphere(transform.position, sight_range, What_is_player);
+        in_sight = Physics.CheckSphere(transform.position, sight_range, Player);
        
 
         if (!in_sight)
@@ -86,7 +79,7 @@ public class enemy_ai : MonoBehaviour
         walk_point = new Vector3(transform.position.x + rando_x, transform.position.y, transform.position.z + rando_z);
 
 
-        if (Physics.Raycast(walk_point, -transform.up, 2f, what_is_ground))
+        if (Physics.Raycast(walk_point, -transform.up, 2f, Ground))
         {
             walk_point_set = true;
         }

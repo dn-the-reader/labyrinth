@@ -3,33 +3,38 @@ using UnityEngine;
 public class Rotation : MonoBehaviour
 {
     public float sensetivity;
-
    
     float yRotation;
     float xRotation;
+    Vector3 rotating;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;  
     }
 
-    // Update is called once per frame
     void Update()
     {
         //get mouse input
-        float mouseX = Input.GetAxisRaw("Mouse X") * sensetivity;
-        float mouseY = Input.GetAxisRaw("Mouse Y") * sensetivity;
+        float mouseX = Input.GetAxis("Mouse X") * sensetivity * Time.deltaTime;
+        float mouseY = Input.GetAxis("Mouse Y") * sensetivity * Time.deltaTime;
 
         // Calculate rotation
         yRotation += mouseX;
 
-        
-        xRotation -= mouseY;
-     
+        xRotation += Mathf.Clamp(mouseY, -90f, 90f);
+
+        rotating.x = xRotation;
+        rotating.y = yRotation; 
+        rotating.z = 0f;
+
         //apply rotation to the player
-        transform.rotation = Quaternion.Euler(xRotation, yRotation, 0f);
-      
+
+       transform.rotation = Quaternion.Euler(xRotation, yRotation, 0f);
+        
+        
+        //transform.Rotate(rotating);
+       
     }
 }

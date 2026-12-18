@@ -10,6 +10,12 @@ public class playerMovement : MonoBehaviour
 
     private Vector3 moveForce;
 
+    [Header("Rotation Variables")]
+    public float sensetivity;
+
+    float yRotation;
+    float xRotation;
+    
 
     void Start()
     {
@@ -19,6 +25,7 @@ public class playerMovement : MonoBehaviour
 
     void FixedUpdate()
     {
+        //movement
         float moveX = Input.GetAxis("Horizontal");
         float moveZ = Input.GetAxis("Vertical");
 
@@ -26,7 +33,22 @@ public class playerMovement : MonoBehaviour
         moveForce += transform.position;
 
         rb.MovePosition(moveForce);
-        rb.rotation = Quaternion.LookRotation(moveForce);
+
+        //rotation
+        //get mouse input
+        float mouseX = Input.GetAxis("Mouse X") * sensetivity;
+        float mouseY = Input.GetAxis("Mouse Y") * sensetivity;
+
+        // Calculate rotation
+        yRotation += mouseX;
+
+        xRotation += Mathf.Clamp(mouseY, -90f, 90f);
+
+        //apply rotation to the player
+
+        transform.rotation = Quaternion.Euler(0f, yRotation, 0f);
         
+
+
     }
 }

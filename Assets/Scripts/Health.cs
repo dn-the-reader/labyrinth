@@ -4,38 +4,49 @@ using UnityEngine.SceneManagement;
 
 public class Health : MonoBehaviour
 {
-
+    //setting health and invulnerability frames
     public float maxHealth;
     float healthRemaining;
 
+    public int invunFrames;
+    public int invunTime;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        //initilising health
         healthRemaining = maxHealth;
     }
 
-    // Update is called once per frame
-    void Update()
+ 
+    void FixedUpdate()
     {
+        //lowering invun
+        if (invunTime > 0)
+        {
+            invunTime -= 1;
+        }
 
     }
 
     void takes_Damage(int damage)
     {
-        healthRemaining -= damage;
-
-        if (healthRemaining <= 0)
+        if (invunFrames == 0)
         {
-            if(tag == "Player")
+            healthRemaining -= damage;
+            invunTime = invunFrames;
+
+            if (healthRemaining <= 0)
             {
-                SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+                if (tag == "Player")
+                {
+                    SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+                }
+                else
+                {
+                    Destroy(gameObject);
+                }
+
             }
-            else
-            {
-              Destroy(gameObject);
-            }
-                
         }
     }
 }

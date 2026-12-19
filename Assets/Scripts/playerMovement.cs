@@ -1,22 +1,35 @@
 using UnityEngine;
+using UnityEngine.EventSystems;
 
 public class playerMovement : MonoBehaviour
 {
-    [Header("Movement Variables")] 
-    public float moveSpeed = 3f;
-
+    [Header("Movement Variables")]
+    public float moveSpeed;
+        
     private Rigidbody rb;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    private Vector3 moveForce;
+
+    public Transform rotation;
+
     void Start()
     {
         rb = GetComponent<Rigidbody>();
-
+        rotation = GetComponentInParent<Transform>(rotation);
     }
 
-    // Update is called once per frame
-    void Update()
+    void FixedUpdate()
     {
-        
+        //movement
+        float moveX = Input.GetAxis("Horizontal");
+        float moveZ = Input.GetAxis("Vertical");
+       
+
+        moveForce = moveX * rotation.forward + moveZ * rotation.right;
+
+        moveForce += transform.position;
+
+        rb.AddForce(moveForce, ForceMode.Force);
+
     }
 }

@@ -10,17 +10,12 @@ public class playerMovement : MonoBehaviour
 
     private Vector3 moveForce;
 
-    [Header("Rotation Variables")]
-    public float sensetivity;
-
-    float yRotation;
-    float xRotation;
-    
+    public Transform rotation;
 
     void Start()
     {
         rb = GetComponent<Rigidbody>();
-
+        rotation = GetComponentInParent<Transform>(rotation);
     }
 
     void FixedUpdate()
@@ -28,27 +23,13 @@ public class playerMovement : MonoBehaviour
         //movement
         float moveX = Input.GetAxis("Horizontal");
         float moveZ = Input.GetAxis("Vertical");
+       
 
-        moveForce = new Vector3(moveX, 0, moveZ) * moveSpeed;
+        moveForce = moveX * rotation.forward + moveZ * rotation.right;
+
         moveForce += transform.position;
 
-        rb.MovePosition(moveForce);
-
-        //rotation
-        //get mouse input
-        float mouseX = Input.GetAxis("Mouse X") * sensetivity;
-        float mouseY = Input.GetAxis("Mouse Y") * sensetivity;
-
-        // Calculate rotation
-        yRotation += mouseX;
-
-        xRotation += Mathf.Clamp(mouseY, -90f, 90f);
-
-        //apply rotation to the player
-
-        transform.rotation = Quaternion.Euler(0f, yRotation, 0f);
-        
-
+        rb.AddForce(moveForce, ForceMode.Force);
 
     }
 }

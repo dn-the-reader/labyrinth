@@ -28,7 +28,7 @@ public class Health : MonoBehaviour
 
     }
 
-    void takes_Damage(int damage)
+    public void takes_Damage(float damage)
     {
         if (invunFrames == 0)
         {
@@ -39,6 +39,7 @@ public class Health : MonoBehaviour
             {
                 if (tag == "Player")
                 {
+                    //restart scene
                     SceneManager.LoadScene(SceneManager.GetActiveScene().name);
                 }
                 else

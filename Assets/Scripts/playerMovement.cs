@@ -15,7 +15,7 @@ public class playerMovement : MonoBehaviour
     void Start()
     {
         rb = GetComponent<Rigidbody>();
-        rotation = GetComponentInParent<Transform>(rotation);
+        rotation = GetComponentInChildren<Transform>(rotation);
     }
 
     void FixedUpdate()
@@ -27,9 +27,9 @@ public class playerMovement : MonoBehaviour
 
         moveForce = moveX * rotation.forward + moveZ * rotation.right;
 
-        moveForce += transform.position;
+        //moveForce += transform.position;
 
-        rb.AddForce(moveForce, ForceMode.Force);
+        rb.AddForce(moveForce * moveSpeed, ForceMode.Force);
 
     }
 }

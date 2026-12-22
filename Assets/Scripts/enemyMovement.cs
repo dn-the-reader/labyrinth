@@ -1,11 +1,10 @@
-
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.AI;
-using UnityEngine.InputSystem.XR;
+
 
 public class enemy_ai : MonoBehaviour
 {
+    [Header("Movement")]
     public NavMeshAgent agent;
 
     public Transform player;
@@ -16,15 +15,18 @@ public class enemy_ai : MonoBehaviour
 
     public Rigidbody rigid;
 
-    //searching
+    [Header("Agent walking")]
     public Vector3 walk_point;
     bool walk_point_set;
     public float walk_point_range;
-
-    //states
     public float sight_range;
     public bool in_sight;
 
+    [Header("Attacking")]
+    public Transform spear;
+    public float attack_range;
+    public bool in_attack;
+    bool attacked;
 
     private void Awake()
     {
@@ -32,28 +34,35 @@ public class enemy_ai : MonoBehaviour
         agent = GetComponent<NavMeshAgent>();
 
         rigid = GetComponent<Rigidbody>();
-       
-
     }
 
     private void Update()
     {
         in_sight = Physics.CheckSphere(transform.position, sight_range, Player);
-       
+        in_attack = Physics.CheckSphere(transform.position, attack_range, Player);
 
-        if (!in_sight)
+        if (!in_attack)
         {
-            searching();
-        }else if (in_sight)
-        {
-            chasing();
+            if (!in_sight)
+            {
+                searching();
+            }
+            else if (in_sight)
+            {
+                chasing();
+            }
+        }
+        else {
+            attacking();        
         }
 
     }
 
     private void searching()
     {
-        if (!walk_point_set) { search_walk_point(); }
+        if (!walk_point_set) { 
+            search_walk_point(); 
+        }
 
 
         if (walk_point_set)
@@ -90,5 +99,32 @@ public class enemy_ai : MonoBehaviour
     {
         agent.SetDestination(player.position);
     }
-  
+
+    private void attacking()
+    {
+        agent.SetDestination(transform.position);
+        
+        transform.LookAt(player);
+
+        if (!attacked)
+        {
+            spear.GetComponent<Attack>().enabled = true;
+
+            attacked = true;
+
+            Invoke(nameof(DisableAttack), 3);
+            Invoke(nameof(ResetAttack), 3);
+
+        }
+    }
+
+    private void ResetAttack()
+    {
+        attacked = false;
+    }
+    private void DisableAttack()
+    {
+        spear.GetComponent<Attack>().enabled = false;
+        
+    }
 }

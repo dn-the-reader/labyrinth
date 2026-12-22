@@ -6,7 +6,6 @@ public class Rotation : MonoBehaviour
    
     float yRotation;
     float xRotation;
-    Vector3 rotating;
 
     void Start()
     {
@@ -23,15 +22,11 @@ public class Rotation : MonoBehaviour
         // Calculate rotation
         yRotation += mouseX;
 
-        xRotation += Mathf.Clamp(mouseY, -90f, 90f);
-
-        rotating.x = xRotation;
-        rotating.y = yRotation; 
-        rotating.z = 0f;
+        xRotation += Mathf.Clamp(mouseY, -45f, 45f);
 
         //apply rotation to the player
 
-       transform.rotation = Quaternion.Euler(xRotation, yRotation, 0f);
+       transform.rotation = Quaternion.Euler(-xRotation, yRotation, 0f);
         
         
         //transform.Rotate(rotating);

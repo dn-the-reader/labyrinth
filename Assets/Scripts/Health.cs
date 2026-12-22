@@ -6,7 +6,7 @@ public class Health : MonoBehaviour
 {
     //setting health and invulnerability frames
     public float maxHealth;
-    float healthRemaining;
+    public float healthRemaining;
 
     public int invunFrames;
     public int invunTime;

@@ -16,6 +16,7 @@ public class enemy_ai : MonoBehaviour
 
     public Rigidbody rigid;
 
+    public Transform spear;
     //searching
     public Vector3 walk_point;
     bool walk_point_set;
@@ -24,7 +25,9 @@ public class enemy_ai : MonoBehaviour
     //states
     public float sight_range;
     public bool in_sight;
-
+    public float attack_range;
+    public bool in_attack;
+    bool attacked;
 
     private void Awake()
     {
@@ -32,28 +35,36 @@ public class enemy_ai : MonoBehaviour
         agent = GetComponent<NavMeshAgent>();
 
         rigid = GetComponent<Rigidbody>();
-       
 
+      
     }
 
     private void Update()
     {
         in_sight = Physics.CheckSphere(transform.position, sight_range, Player);
-       
 
-        if (!in_sight)
+        if (!in_attack)
         {
-            searching();
-        }else if (in_sight)
-        {
-            chasing();
+            if (!in_sight)
+            {
+                searching();
+            }
+            else if (in_sight)
+            {
+                chasing();
+            }
+        }
+        else {
+            attacking();        
         }
 
     }
 
     private void searching()
     {
-        if (!walk_point_set) { search_walk_point(); }
+        if (!walk_point_set) { 
+            search_walk_point(); 
+        }
 
 
         if (walk_point_set)
@@ -90,5 +101,34 @@ public class enemy_ai : MonoBehaviour
     {
         agent.SetDestination(player.position);
     }
-  
+
+    private void attacking()
+    {
+        agent.SetDestination(transform.position);
+        
+        transform.LookAt(player);
+
+        if (!attacked)
+        {
+            spear.GetComponent<Attack>().enabled = true;
+
+            spear.transform.LookAt(player);
+
+            Vector3 force = player.transform.position - spear.position;
+
+            spear.GetComponent<Rigidbody>().AddForce(force, ForceMode.Impulse);
+
+            spear.GetComponent<Attack>().enabled = false;
+
+            attacked = true;
+
+            Invoke(nameof(ResetAttack), 1);
+            spear.GetComponent<Rigidbody>().AddForce(-force, ForceMode.Force);
+        }
+    }
+
+    private void ResetAttack()
+    {
+        attacked = false;
+    }
 }

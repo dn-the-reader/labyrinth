@@ -4,16 +4,19 @@ public class Attack : MonoBehaviour
 {
 
     public float damage;
-    public float delay;
 
     Health otherHealth;
 
-    void OnCollisionExit(Collision other)
+    void OnCollisionEnter(Collision other)
     {
-        otherHealth = other.gameObject.GetComponent<Health>();
-        if (otherHealth != null) {
-            otherHealth.takes_Damage(damage);
+        if (other.gameObject.CompareTag("Player") || other.gameObject.CompareTag("Enemy"))
+        {
+            otherHealth = other.gameObject.GetComponent<Health>();
+
+            if (otherHealth != null)
+            {
+                otherHealth.takes_Damage(damage);
+            }
         }
     }
-
 }

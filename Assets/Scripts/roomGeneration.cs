@@ -83,7 +83,7 @@ public class roomGeneration : MonoBehaviour
                     case 2:
                         if (!grid[currentRoomHeight, currentRoomWidth + 1])
                         {
-                            roomPosition.y += 50;
+                            roomPosition.z += 50;
                             GameObject newRoom = Instantiate(roomPrefab, roomPosition, roomRotation);
                             roomNameGrid[currentRoomHeight, currentRoomWidth + 1] = newRoom.GetComponent<Transform>();
 
@@ -107,7 +107,7 @@ public class roomGeneration : MonoBehaviour
                     case 4:
                         if (grid[currentRoomHeight, currentRoomWidth - 1])
                         {
-                            roomPosition.y -= 50;
+                            roomPosition.z -= 50;
                             GameObject newRoom = Instantiate(roomPrefab, roomPosition, roomRotation);
                             roomNameGrid[currentRoomHeight, currentRoomWidth - 1] = newRoom.GetComponent<Transform>();
 

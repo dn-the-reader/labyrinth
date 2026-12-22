@@ -1,4 +1,3 @@
-using Unity.VectorGraphics;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -30,14 +29,14 @@ public class Health : MonoBehaviour
 
     public void takes_Damage(float damage)
     {
-        if (invunFrames == 0)
+        if (invunTime <= 0)
         {
             healthRemaining -= damage;
             invunTime = invunFrames;
 
             if (healthRemaining <= 0)
             {
-                if (tag == "Player")
+                if (CompareTag("Player"))
                 {
                     //restart scene
                     SceneManager.LoadScene(SceneManager.GetActiveScene().name);

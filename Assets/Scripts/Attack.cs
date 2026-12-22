@@ -9,7 +9,7 @@ public class Attack : MonoBehaviour
 
     void OnCollisionEnter(Collision other)
     {
-        if (other.gameObject.CompareTag("Player") || other.gameObject.CompareTag("Enemy"))
+        if (other.gameObject.CompareTag("Player"))
         {
             otherHealth = other.gameObject.GetComponent<Health>();
 

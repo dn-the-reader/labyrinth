@@ -21,6 +21,8 @@ public class roomGeneration : MonoBehaviour
     [SerializeField] Transform startRoom;
     [SerializeField] GameObject roomPrefab;
 
+    GatewayActivate activateGate;
+
     int randRoomAmount;
     int roomCount;
 
@@ -70,8 +72,18 @@ public class roomGeneration : MonoBehaviour
                     case 1:
                         if (!grid[currentRoomHeight - 1, currentRoomWidth])
                         {
+                            //activating gate 1 of current room
+                            activateGate = roomNameGrid[currentRoomHeight, currentRoomWidth].GetComponent<GatewayActivate>();
+                            activateGate.activate(4);
+
+                            //making new room
                             roomPosition.x -= 50;
                             GameObject newRoom = Instantiate(roomPrefab, roomPosition, roomRotation);
+
+                            //activating gate 4 of new room
+                            activateGate = newRoom.GetComponent<GatewayActivate>();
+                            activateGate.activate(4);
+
                             roomNameGrid[currentRoomHeight - 1, currentRoomWidth] = newRoom.GetComponent<Transform>();
                             currentRoomHeight -= 1;
 
@@ -83,8 +95,17 @@ public class roomGeneration : MonoBehaviour
                     case 2:
                         if (!grid[currentRoomHeight, currentRoomWidth + 1])
                         {
+                            //activating gate 2 of current room
+                            activateGate = roomNameGrid[currentRoomHeight, currentRoomWidth].GetComponent<GatewayActivate>();
+                            activateGate.activate(2);
+
                             roomPosition.z += 50;
                             GameObject newRoom = Instantiate(roomPrefab, roomPosition, roomRotation);
+
+                            //activating gate 3 of new room
+                            activateGate = newRoom.GetComponent<GatewayActivate>();
+                            activateGate.activate(3);
+
                             roomNameGrid[currentRoomHeight, currentRoomWidth + 1] = newRoom.GetComponent<Transform>();
 
                             roomCount++;
@@ -95,8 +116,17 @@ public class roomGeneration : MonoBehaviour
                     case 3:
                         if (!grid[currentRoomHeight + 1, currentRoomWidth])
                         {
+                            //activating gate 3 of current room
+                            activateGate = roomNameGrid[currentRoomHeight, currentRoomWidth].GetComponent<GatewayActivate>();
+                            activateGate.activate(3);
+
                             roomPosition.x += 50;
                             GameObject newRoom = Instantiate(roomPrefab, roomPosition, roomRotation);
+
+                            //activating gate 2 of new room
+                            activateGate = newRoom.GetComponent<GatewayActivate>();
+                            activateGate.activate(2);
+
                             roomNameGrid[currentRoomHeight + 1, currentRoomWidth] = newRoom.GetComponent<Transform>();
 
                             roomCount++;
@@ -107,8 +137,17 @@ public class roomGeneration : MonoBehaviour
                     case 4:
                         if (grid[currentRoomHeight, currentRoomWidth - 1])
                         {
+                            //activating gate 4 of current room
+                            activateGate = roomNameGrid[currentRoomHeight, currentRoomWidth].GetComponent<GatewayActivate>();
+                            activateGate.activate(4);
+
                             roomPosition.z -= 50;
                             GameObject newRoom = Instantiate(roomPrefab, roomPosition, roomRotation);
+
+                            //activating gate 1 of new room
+                            activateGate = newRoom.GetComponent<GatewayActivate>();
+                            activateGate.activate(1);
+
                             roomNameGrid[currentRoomHeight, currentRoomWidth - 1] = newRoom.GetComponent<Transform>();
 
                             roomCount++;

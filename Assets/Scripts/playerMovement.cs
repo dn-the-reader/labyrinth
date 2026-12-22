@@ -15,8 +15,6 @@ public class PlayerMovement : MonoBehaviour
     {
         rb = GetComponent<Rigidbody>();
         rb.freezeRotation = true;
-
-        orientation = GetComponentInChildren<Transform>();
     }
 
     void Update()

@@ -1,35 +1,49 @@
 using UnityEngine;
-using UnityEngine.EventSystems;
 
-public class playerMovement : MonoBehaviour
+[RequireComponent(typeof(Rigidbody))]
+public class PlayerMovement : MonoBehaviour
 {
-    [Header("Movement Variables")]
-    public float moveSpeed;
-        
+    [Header("Movement")]
+    [SerializeField] private float moveSpeed = 6f;
+    [SerializeField] private float acceleration = 50f;
+    [SerializeField] private Transform orientation;
+
     private Rigidbody rb;
+    private Vector2 input;
 
-    private Vector3 moveForce;
-
-    public Transform rotation;
-
-    void Start()
+    void Awake()
     {
         rb = GetComponent<Rigidbody>();
-        rotation = GetComponentInParent<Transform>(rotation);
+        rb.freezeRotation = true;
+
+        orientation = GetComponentInChildren<Transform>();
+    }
+
+    void Update()
+    {
+        input = new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical"));
+
+        input = Vector2.ClampMagnitude(input, 1f);
     }
 
     void FixedUpdate()
     {
-        //movement
-        float moveX = Input.GetAxis("Horizontal");
-        float moveZ = Input.GetAxis("Vertical");
-       
+        //passes orientation forward direction and makes a vector referencing the y plane, basically a line on the ground pointing forward
 
-        moveForce = moveX * rotation.forward + moveZ * rotation.right;
+        Vector3 forward = Vector3.ProjectOnPlane(orientation.forward, Vector3.up).normalized;
 
-        moveForce += transform.position;
+        //gets the right/left vector
+        Vector3 right = Vector3.Cross(Vector3.up, forward);
 
-        rb.AddForce(moveForce, ForceMode.Force);
+        //makes target 
+        Vector3 target = (right * input.x + forward * input.y) * moveSpeed;
 
+        Vector3 current = rb.linearVelocity;
+
+        current.y = 0f;
+
+        Vector3 change = Vector3.MoveTowards(current, target, acceleration * Time.fixedDeltaTime) - current;
+
+        rb.AddForce(change, ForceMode.VelocityChange);
     }
 }

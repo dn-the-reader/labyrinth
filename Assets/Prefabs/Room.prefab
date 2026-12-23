@@ -648,10 +648,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b54c0db6bfff5d143b235837b9d1b553, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GatewayActivate
-  gateway1: {fileID: 7300444362552887262}
-  gateway2: {fileID: 1829449044706658044}
-  gateway3: {fileID: 57836295681541483}
-  gateway4: {fileID: 920325422027775692}
+  gateways:
+  - {fileID: 7300444362552887262}
+  - {fileID: 1829449044706658044}
+  - {fileID: 57836295681541483}
+  - {fileID: 920325422027775692}
 --- !u!1 &5328194940916034308
 GameObject:
   m_ObjectHideFlags: 0
@@ -966,6 +967,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 6209167704233865800, guid: e8677bde30e06f341b0e897430988f1c, type: 3}
       insertIndex: -1
       addedObject: {fileID: 41347369109899131}
+    - targetCorrespondingSourceObject: {fileID: 6209167704233865800, guid: e8677bde30e06f341b0e897430988f1c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5312222229711811645}
   m_SourcePrefab: {fileID: 100100000, guid: e8677bde30e06f341b0e897430988f1c, type: 3}
 --- !u!1 &7300444362552887262 stripped
 GameObject:
@@ -985,6 +989,27 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GateTeleport
   gateNum: 1
+--- !u!65 &5312222229711811645
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7300444362552887262}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 2.5000005, y: 3.4649093, z: 0.5000001}
+  m_Center: {x: 0, y: 1.7324547, z: 0.0000012889508}
 --- !u!4 &7934132923849481572 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6728577463625951474, guid: e8677bde30e06f341b0e897430988f1c, type: 3}
@@ -1065,6 +1090,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 6209167704233865800, guid: e8677bde30e06f341b0e897430988f1c, type: 3}
       insertIndex: -1
       addedObject: {fileID: 6216172554441514166}
+    - targetCorrespondingSourceObject: {fileID: 6209167704233865800, guid: e8677bde30e06f341b0e897430988f1c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8131792567932807147}
   m_SourcePrefab: {fileID: 100100000, guid: e8677bde30e06f341b0e897430988f1c, type: 3}
 --- !u!4 &1308386513244609606 stripped
 Transform:
@@ -1089,6 +1117,27 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GateTeleport
   gateNum: 2
+--- !u!65 &8131792567932807147
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1829449044706658044}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 2.5, y: 3.4649093, z: 0.5}
+  m_Center: {x: 0, y: 1.7324547, z: 0.0000012889504}
 --- !u!1001 &6261724135376221987
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1164,6 +1213,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 6209167704233865800, guid: e8677bde30e06f341b0e897430988f1c, type: 3}
       insertIndex: -1
       addedObject: {fileID: 262554775904992361}
+    - targetCorrespondingSourceObject: {fileID: 6209167704233865800, guid: e8677bde30e06f341b0e897430988f1c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4566149802763034521}
   m_SourcePrefab: {fileID: 100100000, guid: e8677bde30e06f341b0e897430988f1c, type: 3}
 --- !u!1 &57836295681541483 stripped
 GameObject:
@@ -1183,6 +1235,27 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GateTeleport
   gateNum: 3
+--- !u!65 &4566149802763034521
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 57836295681541483}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 2.5000005, y: 3.4649093, z: 0.5000001}
+  m_Center: {x: 0, y: 1.7324547, z: 0.0000012889508}
 --- !u!4 &830537417143967697 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6728577463625951474, guid: e8677bde30e06f341b0e897430988f1c, type: 3}
@@ -1263,6 +1336,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 6209167704233865800, guid: e8677bde30e06f341b0e897430988f1c, type: 3}
       insertIndex: -1
       addedObject: {fileID: 3272277959432819798}
+    - targetCorrespondingSourceObject: {fileID: 6209167704233865800, guid: e8677bde30e06f341b0e897430988f1c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2509645990191369564}
   m_SourcePrefab: {fileID: 100100000, guid: e8677bde30e06f341b0e897430988f1c, type: 3}
 --- !u!4 &544504224147981430 stripped
 Transform:
@@ -1287,3 +1363,24 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GateTeleport
   gateNum: 4
+--- !u!65 &2509645990191369564
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 920325422027775692}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 2.5, y: 3.4649093, z: 0.5}
+  m_Center: {x: 0, y: 1.7324547, z: 0.0000012889504}

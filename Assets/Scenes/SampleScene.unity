@@ -786,14 +786,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e5cc62d429b384f4da908a721ad62d66, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  maxRooms: 0
-  minRooms: 0
-  roomWidth: 0
-  roomLength: 0
-  gridWidth: 0
-  gridHeight: 0
-  startRoom: {fileID: 0}
-  roomPrefab: {fileID: 0}
+  maxRooms: 15
+  minRooms: 10
+  startRoom: {fileID: 524895968}
+  roomPrefab: {fileID: 5307461556828609901, guid: 928cf1ec14600ac41bc3aece8162e373, type: 3}
 --- !u!1 &665625785
 GameObject:
   m_ObjectHideFlags: 0
@@ -938,7 +934,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 746326669}
-  - component: {fileID: 746326670}
   m_Layer: 0
   m_Name: Game
   m_TagString: Untagged
@@ -964,26 +959,6 @@ Transform:
   - {fileID: 581621303}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &746326670
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 746326668}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e5cc62d429b384f4da908a721ad62d66, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::roomGeneration
-  maxRooms: 25
-  minRooms: 15
-  roomWidth: 50
-  roomLength: 50
-  gridWidth: 6
-  gridHeight: 6
-  startRoom: {fileID: 524895968}
-  roomPrefab: {fileID: 5307461556828609901, guid: 928cf1ec14600ac41bc3aece8162e373, type: 3}
 --- !u!1 &832575517
 GameObject:
   m_ObjectHideFlags: 0
@@ -1229,6 +1204,26 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 1
+--- !u!1 &1269679616 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1829449044706658044, guid: 928cf1ec14600ac41bc3aece8162e373, type: 3}
+  m_PrefabInstance: {fileID: 3800543459023050026}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1589457626 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 920325422027775692, guid: 928cf1ec14600ac41bc3aece8162e373, type: 3}
+  m_PrefabInstance: {fileID: 3800543459023050026}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1642296890 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 57836295681541483, guid: 928cf1ec14600ac41bc3aece8162e373, type: 3}
+  m_PrefabInstance: {fileID: 3800543459023050026}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &2124324023 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7300444362552887262, guid: 928cf1ec14600ac41bc3aece8162e373, type: 3}
+  m_PrefabInstance: {fileID: 3800543459023050026}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &3800543459023050026
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1281,6 +1276,22 @@ PrefabInstance:
       propertyPath: m_Name
       value: Room
       objectReference: {fileID: 0}
+    - target: {fileID: 5814551252333936205, guid: 928cf1ec14600ac41bc3aece8162e373, type: 3}
+      propertyPath: 'gateways.Array.data[0]'
+      value: 
+      objectReference: {fileID: 1589457626}
+    - target: {fileID: 5814551252333936205, guid: 928cf1ec14600ac41bc3aece8162e373, type: 3}
+      propertyPath: 'gateways.Array.data[1]'
+      value: 
+      objectReference: {fileID: 1642296890}
+    - target: {fileID: 5814551252333936205, guid: 928cf1ec14600ac41bc3aece8162e373, type: 3}
+      propertyPath: 'gateways.Array.data[2]'
+      value: 
+      objectReference: {fileID: 2124324023}
+    - target: {fileID: 5814551252333936205, guid: 928cf1ec14600ac41bc3aece8162e373, type: 3}
+      propertyPath: 'gateways.Array.data[3]'
+      value: 
+      objectReference: {fileID: 1269679616}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

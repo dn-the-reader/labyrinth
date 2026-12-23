@@ -1,4 +1,5 @@
 using System.Transactions;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class GateTeleport : MonoBehaviour
@@ -13,6 +14,7 @@ public class GateTeleport : MonoBehaviour
         {
             colided = other.gameObject.GetComponent<Transform>();
             newPos = transform.position;
+            newPos.y = colided.position.y;
 
             switch (gateNum)
             {

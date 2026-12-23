@@ -9,29 +9,32 @@ public class roomGeneration : MonoBehaviour
     [SerializeField] int maxRooms;
     [SerializeField] int minRooms;
 
-    [Header("Room Dimensions")]
-    [SerializeField] float roomWidth;
-    [SerializeField] float roomLength;
-
-    [Header("Grid Dimensions")]
-    [SerializeField] int gridWidth;
-    [SerializeField] int gridHeight;
-
+    
+    
     [Header("Room settings")]
     [SerializeField] Transform startRoom;
     [SerializeField] GameObject roomPrefab;
 
     GatewayActivate activateGate;
 
+    //rooms
     int randRoomAmount;
     int roomCount;
 
+    //grid
     int currentRoomHeight;
     int currentRoomWidth;
+
+    int gridWidth;
+    int gridHeight;
 
 
     private void Start()
     {
+        //grid dimensions are max room incase it wants to generate one straight line
+        gridWidth = maxRooms *2 +1;
+        gridHeight = maxRooms *2 +1;
+
         roomCount = 0;
         randRoomAmount = Random.Range(minRooms, maxRooms);
 
@@ -59,13 +62,21 @@ public class roomGeneration : MonoBehaviour
         {
      
             bool complete = false;
+
+            if (roomNameGrid[currentRoomHeight, currentRoomWidth] == null)
+            {
+                Debug.LogError($"No room at {currentRoomHeight}, {currentRoomWidth} (room count {roomCount})", this);
+                enabled = false;
+                return;
+            }
+
             Vector3 roomPosition = roomNameGrid[currentRoomHeight, currentRoomWidth].position;
             Quaternion roomRotation = roomNameGrid[currentRoomHeight, currentRoomWidth].rotation;
 
             do
             {
                 //coordinating with the gate numbers i.e gate 1 is direction 1
-                int direction = Random.Range(1, 4);
+                int direction = Random.Range(1, 5);
 
                 switch (direction)
                 {
@@ -74,7 +85,7 @@ public class roomGeneration : MonoBehaviour
                         {
                             //activating gate 1 of current room
                             activateGate = roomNameGrid[currentRoomHeight, currentRoomWidth].GetComponent<GatewayActivate>();
-                            activateGate.activate(4);
+                            activateGate.activate(1);
 
                             //making new room
                             roomPosition.x -= 50;
@@ -82,7 +93,7 @@ public class roomGeneration : MonoBehaviour
 
                             //activating gate 4 of new room
                             activateGate = newRoom.GetComponent<GatewayActivate>();
-                            activateGate.activate(4);
+                            activateGate.activate(3);
 
                             roomNameGrid[currentRoomHeight - 1, currentRoomWidth] = newRoom.GetComponent<Transform>();
                             currentRoomHeight -= 1;
@@ -104,9 +115,10 @@ public class roomGeneration : MonoBehaviour
 
                             //activating gate 3 of new room
                             activateGate = newRoom.GetComponent<GatewayActivate>();
-                            activateGate.activate(3);
+                            activateGate.activate(4);
 
                             roomNameGrid[currentRoomHeight, currentRoomWidth + 1] = newRoom.GetComponent<Transform>();
+                            currentRoomWidth += 1;
 
                             roomCount++;
                             complete = true;
@@ -125,9 +137,10 @@ public class roomGeneration : MonoBehaviour
 
                             //activating gate 2 of new room
                             activateGate = newRoom.GetComponent<GatewayActivate>();
-                            activateGate.activate(2);
+                            activateGate.activate(1);
 
                             roomNameGrid[currentRoomHeight + 1, currentRoomWidth] = newRoom.GetComponent<Transform>();
+                            currentRoomHeight += 1;
 
                             roomCount++;
                             complete = true;
@@ -135,7 +148,7 @@ public class roomGeneration : MonoBehaviour
                         break;
 
                     case 4:
-                        if (grid[currentRoomHeight, currentRoomWidth - 1])
+                        if (!grid[currentRoomHeight, currentRoomWidth - 1])
                         {
                             //activating gate 4 of current room
                             activateGate = roomNameGrid[currentRoomHeight, currentRoomWidth].GetComponent<GatewayActivate>();
@@ -146,9 +159,10 @@ public class roomGeneration : MonoBehaviour
 
                             //activating gate 1 of new room
                             activateGate = newRoom.GetComponent<GatewayActivate>();
-                            activateGate.activate(1);
+                            activateGate.activate(2);
 
                             roomNameGrid[currentRoomHeight, currentRoomWidth - 1] = newRoom.GetComponent<Transform>();
+                            currentRoomHeight -= 1;
 
                             roomCount++;
                             complete = true;
@@ -157,12 +171,13 @@ public class roomGeneration : MonoBehaviour
 
                     default: break;
 
-
-
                 }
 
+                
             } while (!complete);
 
+            //updates grid
+            grid[currentRoomHeight, currentRoomWidth] = true;
         }
     }
 

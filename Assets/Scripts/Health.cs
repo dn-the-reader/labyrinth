@@ -10,10 +10,13 @@ public class Health : MonoBehaviour
     public int invunFrames;
     public int invunTime;
 
+    AudioSource grunt;
     void Start()
     {
         //initilising health
         healthRemaining = maxHealth;
+
+        grunt = GetComponent<AudioSource>();
     }
 
  
@@ -33,6 +36,9 @@ public class Health : MonoBehaviour
         {
             healthRemaining -= damage;
             invunTime = invunFrames;
+
+            //playing grunt sfx
+            grunt.Play();
 
             if (healthRemaining <= 0)
             {

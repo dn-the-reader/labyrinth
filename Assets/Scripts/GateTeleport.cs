@@ -12,6 +12,7 @@ public class GateTeleport : MonoBehaviour
     {
         if (enabled)
         {
+            //teleporting player specific directions depending on gate num
             colided = other.gameObject.GetComponent<Transform>();
             newPos = transform.position;
             newPos.y = colided.position.y;

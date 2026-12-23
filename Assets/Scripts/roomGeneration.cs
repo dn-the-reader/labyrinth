@@ -17,6 +17,9 @@ public class roomGeneration : MonoBehaviour
 
     GatewayActivate activateGate;
 
+    [Header("Sphere prefab")]
+    [SerializeField] GameObject winSphere;
+
     //rooms
     int randRoomAmount;
     int roomCount;
@@ -63,13 +66,7 @@ public class roomGeneration : MonoBehaviour
      
             bool complete = false;
 
-            if (roomNameGrid[currentRoomHeight, currentRoomWidth] == null)
-            {
-                Debug.LogError($"No room at {currentRoomHeight}, {currentRoomWidth} (room count {roomCount})", this);
-                enabled = false;
-                return;
-            }
-
+            //setting pos and rotation as itd be unweildy to pass these directly into it
             Vector3 roomPosition = roomNameGrid[currentRoomHeight, currentRoomWidth].position;
             Quaternion roomRotation = roomNameGrid[currentRoomHeight, currentRoomWidth].rotation;
 
@@ -162,7 +159,7 @@ public class roomGeneration : MonoBehaviour
                             activateGate.activate(2);
 
                             roomNameGrid[currentRoomHeight, currentRoomWidth - 1] = newRoom.GetComponent<Transform>();
-                            currentRoomHeight -= 1;
+                            currentRoomWidth -= 1;
 
                             roomCount++;
                             complete = true;
@@ -178,6 +175,16 @@ public class roomGeneration : MonoBehaviour
 
             //updates grid
             grid[currentRoomHeight, currentRoomWidth] = true;
+
+            //checking if final room hgas been generated
+            if (roomCount == randRoomAmount)
+            {
+                //generates sphere in the middle of final room
+                Vector3 winSpherePos = roomNameGrid[currentRoomHeight, currentRoomWidth].position;
+                winSpherePos.y -= 7f;
+
+                Instantiate(winSphere, winSpherePos, roomNameGrid[currentRoomHeight, currentRoomWidth].rotation);
+            }
         }
     }
 
